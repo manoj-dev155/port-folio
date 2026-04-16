@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manoj Kumar | React & React Native Developer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+    <script type="text/javascript">
+      (function () {
+        emailjs.init("ftmbtlFZ4wOUSG39S");
+      })();
+
+      function sendMail() {
+        const button = document.getElementById("send-button");
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        button.disabled = true;
+
+        const params = {
+          name: document.getElementById("name").value,
+          title: document.getElementById("title").value,
+          email: document.getElementById("email").value,
+          message: document.getElementById("message").value,
+        };
+
+        emailjs.send("service_2a7jixl", "template_ps82jt3", params).then(
+          function () {
+            button.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+            setTimeout(() => {
+              button.innerHTML = originalText;
+              button.disabled = false;
+              document.getElementById("contact-form").reset();
+            }, 2500);
+          },
+          function (error) {
+            alert("Failed to send email. Please try again.");
+            button.innerHTML = originalText;
+            button.disabled = false;
+          },
+        );
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Animated background -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Animated background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <!-- Header -->
+    <header id="header">
+      <div class="header-inner">
+        <a href="#hero" class="logo">
+          <img src="projects/avater.png" alt="MK Avatar" />
+        </a>
+        <!-- <div class="logo-name-pill">MK</div> -->
+        <nav>
+          <ul>
+            <li><a href="#hero" class="nav-link">&lt;/Home&gt;</a></li>
+            <li><a href="#about" class="nav-link">&lt;/AboutMe&gt;</a></li>
+            <li>
+              <a href="#experience" class="nav-link">&lt;/Experience&gt;</a>
+            </li>
+            <li><a href="#skills" class="nav-link">&lt;/Skills&gt;</a></li>
+            <li><a href="#projects" class="nav-link">&lt;/Projects&gt;</a></li>
+          </ul>
+        </nav>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="mobile-nav" id="mobile-nav">
+        <ul>
+          <li><a href="#hero" class="mobile-link">&lt;/Home&gt;</a></li>
+          <li><a href="#about" class="mobile-link">&lt;/AboutMe&gt;</a></li>
+          <li>
+            <a href="#experience" class="mobile-link">&lt;/Experience&gt;</a>
+          </li>
+          <li><a href="#skills" class="mobile-link">&lt;/Skills&gt;</a></li>
+          <li><a href="#projects" class="mobile-link">&lt;/Projects&gt;</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="line greeting">
+            <span class="func">Namaste</span><span class="bracket">()</span
+            ><span class="semi">;</span> I'm
+          </span>
+          <span class="name" id="name"></span>
+        </h1>
+        <p class="hero-subtitle" id="role"></p>
+        <p class="hero-desc">
+          Highly skilled Frontend Developer with 3+ years of experience in React
+          Native and 1.5+ years in React.js, delivering robust, scalable, and
+          high-performance mobile and web applications. Expertise in
+          cross-platform development, API integration, and advanced state
+          management using Redux. Adept at building reusable components,
+          optimizing performance, and collaborating with cross-functional teams
+          to deliver seamless, user-centric solutions. Strong command of modern
+          JavaScript, responsive design principles, and Agile methodologies.
+          Committed to continuous improvement, clean code practices, and
+          leveraging the latest technologies to create impactful digital
+          experiences.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            View Work <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn btn-ghost">Let's Talk</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orbit-container">
+          <!-- Decorative rings only (no icons inside) -->
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+
+          <!-- Ring 1 icons (4 icons, 90° apart) -->
+          <div class="orbit-icon ri1 i1">
+            <img src="icons/react.svg" alt="React" width="28" height="28" />
+          </div>
+          <div class="orbit-icon ri1 i2">
+            <img
+              src="icons/reactNative.svg"
+              alt="React Native"
+              width="28"
+              height="28"
+            />
+          </div>
+          <div class="orbit-icon ri1 i3">
+            <img src="icons/nodejs.svg" alt="Node" width="28" height="28" />
+          </div>
+          <div class="orbit-icon ri1 i4">
+            <img src="icons/mongodb.svg" alt="MongoDB" width="28" height="28" />
+          </div>
+
+          <!-- Ring 2 icons (4 icons, 90° apart) -->
+          <div class="orbit-icon ri2 i5">
+            <img src="icons/github.svg" alt="Github" width="28" height="28" />
+          </div>
+          <div class="orbit-icon ri2 i6">
+            <img src="icons/express.svg" alt="Express" width="28" height="28" />
+          </div>
+          <div class="orbit-icon ri2 i7">
+            <img src="icons/redux.svg" alt="Redux" width="28" height="28" />
+          </div>
+          <div class="orbit-icon ri2 i8">
+            <img src="icons/next.svg" alt="Next.js" width="28" height="28" />
+          </div>
+
+          <div class="orbit-core">
+            <img src="projects/me.png" alt="me" class="orbit-core img" />
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator">
+        <span>Scroll</span>
+        <i class="fas fa-chevron-down"></i>
+      </a>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-label">01 — About</div>
+        <h2 class="section-title">Who I Am</h2>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I'm a passionate and self-driven
+              <strong> React JS, & React Native Developer</strong>
+              currently working at <strong>Syncglob Pvt Ltd</strong> in Sri
+              Ganganagar, Rajasthan, since <strong>April 2023</strong>.
+            </p>
+
+            <p>
+              I build scalable full-stack web applications using
+              <strong>MongoDB</strong>, <strong>Express.js</strong>,
+              <strong>React.js</strong>, and <strong>Node.js</strong>, along
+              with developing high-performance mobile apps using
+              <strong>React Native</strong>.
+            </p>
+
+            <p>
+              My strengths lie in building responsive UI, designing efficient
+              APIs, writing clean and maintainable code, and solving real-world
+              problems. I'm always eager to learn, grow, and take on new
+              challenges.
+            </p>
+
+            <p>
+              I have completed my
+              <strong>M.Sc (Computer Science) (2021 - 2023)</strong>, and I
+              actively work on improving both frontend and backend development
+              skills.
+            </p>
+          </div>
+
+          <div class="about-stats">
+            <div class="stat-card">
+              <span class="stat-number">3+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-number">20+</span>
+              <span class="stat-label">Projects Built</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-number">20+</span>
+              <span class="stat-label">Skills</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-number">∞</span>
+              <span class="stat-label">Passion for Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-label">02 — Skills</div>
+        <h2 class="section-title">Tech Stack</h2>
+
+        <div class="skills-categories">
+          <!-- Frontend -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <i class="fas fa-code"></i> Frontend
+            </h3>
+            <div class="skill-tags">
+              <span class="tag">React JS</span>
+              <span class="tag">React Native</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">JavaScript (ES6+)</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Material UI</span>
+              <span class="tag">Responsive Design</span>
+            </div>
+          </div>
+
+          <!-- Backend (NEW) -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <i class="fas fa-server"></i> Backend
+            </h3>
+            <div class="skill-tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">REST API Development</span>
+              <span class="tag">Authentication (JWT)</span>
+              <span class="tag">API Design</span>
+              <span class="tag">Middleware</span>
+            </div>
+          </div>
+
+          <!-- Database (NEW) -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <i class="fas fa-database"></i> Database
+            </h3>
+            <div class="skill-tags">
+              <span class="tag">MongoDB</span>
+              <span class="tag">Mongoose</span>
+              <span class="tag">Data Modeling</span>
+              <span class="tag">CRUD Operations</span>
+            </div>
+          </div>
+
+          <!-- State & Data -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <i class="fas fa-layer-group"></i> State & Data
+            </h3>
+            <div class="skill-tags">
+              <span class="tag">Redux</span>
+              <span class="tag">RTK Query</span>
+              <span class="tag">React Hook Form</span>
+              <span class="tag">State Management</span>
+              <span class="tag">REST API Integration</span>
+              <span class="tag">Axios / Fetch API</span>
+            </div>
+          </div>
+
+          <!-- Tools & Mobile -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <i class="fas fa-mobile-alt"></i> Tools & Mobile
+            </h3>
+            <div class="skill-tags">
+              <span class="tag">React Navigation</span>
+              <span class="tag">Mobile App Development</span>
+              <span class="tag">Git / GitHub</span>
+              <span class="tag">Component Architecture</span>
+              <span class="tag">Debugging</span>
+              <span class="tag">Performance Optimization</span>
+              <span class="tag">UI/UX Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-label">03 — Work</div>
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-image">
+              <img
+                src="projects/healthBuddy.png"
+                alt="Uncurl Health"
+                loading="lazy"
+              />
+              <div class="project-overlay">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.livingscopehealth.uncurl&pcampaignid=web_share"
+                  class="overlay-btn"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  View Project <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-type">Mobile App</span>
+                <span class="project-tech">React Native</span>
+              </div>
+              <h3 class="project-title" style="color: #d1007f">
+                Uncurl Health
+              </h3>
+              <p class="project-desc">
+                A holistic health app evaluating well-being from symptoms,
+                hospital records, test reports, medications, genetic risks, and
+                lifestyle choices.
+              </p>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.livingscopehealth.uncurl&pcampaignid=web_share"
+                class="project-link"
+                style="color: #d1007f"
+                target="_blank"
+                rel="noopener"
+              >
+                Check Now <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-image">
+              <img
+                src="projects/businessOnBot.png"
+                alt="Business On Bot"
+                loading="lazy"
+              />
+              <div class="project-overlay">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.businessonbotv2"
+                  class="overlay-btn"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  View Project <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-type">Mobile App</span>
+                <span class="project-tech">React Native</span>
+              </div>
+              <h3 class="project-title" style="color: #286156">
+                Business On Bot
+              </h3>
+              <p class="project-desc">
+                BusinessOnBot helps D2C brands drive sales and manage customer
+                support on WhatsApp, Instagram and Email. Easily set up your
+                WhatsApp shop, run attribution-based campaigns, and chat with
+                customers in real-time using our powerful support inbox.
+              </p>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.businessonbotv2"
+                class="project-link"
+                style="color: #286156"
+                target="_blank"
+                rel="noopener"
+              >
+                Check Now <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <img src="projects/petVesta.png" alt="Pet Vests" loading="lazy" />
+              <div class="project-overlay">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.petvesta"
+                  class="overlay-btn"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  View Project <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-type">Mobile App</span>
+                <span class="project-tech">React Native</span>
+              </div>
+              <h3 class="project-title" style="color: #f39200">Pet Vesta</h3>
+              <p class="project-desc">
+                Petvesta All-in-one Focus PetVesta Pet Services – Simplify your
+                pet parent life! Shop our premium selection of pet products,
+                book grooming, walks, and find unique pet experiences.
+                Everything your furry friend needs!
+              </p>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.petvesta"
+                class="project-link"
+                style="color: #f39200"
+                target="_blank"
+                rel="noopener"
+              >
+                Check Now <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <img src="projects/kojyto.png" alt="Kojyto" loading="lazy" />
+              <div class="project-overlay">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.kojyto"
+                  class="overlay-btn"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  View Project <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-type">Mobile App</span>
+                <span class="project-tech">React Native</span>
+              </div>
+              <h3 class="project-title" style="color: #6a59fa">Kojyto</h3>
+              <p class="project-desc">
+                Kojyto Innovative method based on cognitive science.⁠ Quizzes
+                for each chapter - middle and high school. Fast, effective, and
+                long-lasting memorization. Modern, colorful, and attractive
+                design REFEREES.⁠ Inspired by the world of teenagers
+              </p>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.kojyto"
+                class="project-link"
+                style="color: #6a59fa"
+                target="_blank"
+                rel="noopener"
+              >
+                Check Now <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <img src="projects/chefs.png" alt="Chefs" loading="lazy" />
+              <div class="project-overlay">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.chefs876"
+                  class="overlay-btn"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  View Project <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-type">Mobile App</span>
+                <span class="project-tech">React Native</span>
+              </div>
+              <h3 class="project-title" style="color: #b82626">Chefs876</h3>
+              <p class="project-desc">
+                A cooking companion app that helps users discover, customize,
+                and save recipes. It offers a wide range of meal options
+                including breakfast, lunch, dinner, juices, and shakes, making
+                cooking simple and enjoyable.
+              </p>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.chefs876"
+                class="project-link"
+                style="color: #b82626"
+                target="_blank"
+                rel="noopener"
+              >
+                Check Now <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <img src="projects/onion.png" alt="Onion AI" loading="lazy" />
+              <div class="project-overlay">
+                <a
+                  href="https://onionai.app/"
+                  class="overlay-btn"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  View Project <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-type">Mobile App</span>
+                <span class="project-tech">React Native</span>
+              </div>
+              <h3 class="project-title" style="color: #2fb7a4">Onion AI</h3>
+              <p class="project-desc">
+                AI-powered health education platform providing conversational
+                explanations of medical terms, symptom insights, and reliable
+                health resources.
+              </p>
+              <a
+                href="https://onionai.app/"
+                class="project-link"
+                style="color: #2fb7a4"
+                target="_blank"
+                rel="noopener"
+              >
+                Check Now <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <img src="projects/vital.png" alt="Vital Hero" loading="lazy" />
+              <div class="project-overlay">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.gesundheitsheld.mobile&pcampaignid=web_share"
+                  class="overlay-btn"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  View Project <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-type">Mobile App</span>
+                <span class="project-tech">React Native</span>
+              </div>
+              <h3 class="project-title" style="color: #89c145">Vital Hero</h3>
+              <p class="project-desc">
+                Health and fitness app promoting healthy lifestyles through
+                personalized programs, activity tracking, and gamified
+                challenges with social impact.
+              </p>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.gesundheitsheld.mobile&pcampaignid=web_share"
+                class="project-link"
+                style="color: #89c145"
+                target="_blank"
+                rel="noopener"
+              >
+                Check Now <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <img
+                src="projects/construction.png"
+                alt="Job Sites"
+                loading="lazy"
+              />
+              <div class="project-overlay">
+                <a
+                  href="https://con.viqgroup.com/auth/login"
+                  class="overlay-btn"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  View Project <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-type">Web Platform</span>
+                <span class="project-tech">React JS</span>
+                <span class="project-type">Mobile App</span>
+                <span class="project-tech">React Native</span>
+              </div>
+              <h3 class="project-title" style="color: #737fcb">Job Sites</h3>
+              <p class="project-desc">
+                Web-based platform managing construction site operations with
+                role-based access control for Welders, Detailers, Estimators,
+                and Fabrication teams.
+              </p>
+              <a
+                href="https://con.viqgroup.com/auth/login"
+                class="project-link"
+                style="color: #737fcb"
+                target="_blank"
+                rel="noopener"
+              >
+                Check Now <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-label">04 — Contact</div>
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="contact-intro">
+              Have a project in mind or want to collaborate? I'd love to hear
+              from you. Send a message and I'll get back as soon as possible.
+            </p>
+            <div class="contact-links">
+              <a href="mailto:manoj.sain699@gmail.com" class="contact-item">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <span class="contact-label">Email</span>
+                  <span class="contact-value">manoj.sain699@gmail.com</span>
+                </div>
+              </a>
+              <a
+                href="https://github.com/manoj-dev155/port-folio1"
+                target="_blank"
+                rel="noopener"
+                class="contact-item"
+              >
+                <div class="contact-icon"><i class="fab fa-github"></i></div>
+                <div>
+                  <span class="contact-label">GitHub</span>
+                  <span class="contact-value">manoj-kumar</span>
+                </div>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/manoj-kumar-ab3146237/"
+                target="_blank"
+                rel="noopener"
+                class="contact-item"
+              >
+                <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+                <div>
+                  <span class="contact-label">LinkedIn</span>
+                  <span class="contact-value">manoj-kumar</span>
+                </div>
+              </a>
+            </div>
+          </div>
+          <form id="contact-form" action="javascript:void(0);">
+            <div class="form-group">
+              <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Subject"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="text"
+                name="name"
+                id="name"
+                placeholder="Your Name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="Your Email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <textarea
+                name="message"
+                id="message"
+                placeholder="Your Message"
+                required
+                rows="5"
+              ></textarea>
+            </div>
+            <button type="submit" id="send-button" onclick="sendMail()">
+              Send Message <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <span class="logo">MK<span class="dot">.</span></span>
+        <p>&copy; 2025 Manoj Kumar. All rights reserved.</p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/manoj-dev155/port-folio1"
+            target="_blank"
+            rel="noopener"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a
+            href="https://www.linkedin.com/in/manoj-kumar-ab3146237/"
+            target="_blank"
+            rel="noopener"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a href="mailto:manoj.sain699@gmail.com"
+            ><i class="fas fa-envelope"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Hamburger menu
+      const hamburger = document.getElementById("hamburger");
+      const mobileNav = document.getElementById("mobile-nav");
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("open");
+        mobileNav.classList.toggle("open");
+      });
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("open");
+          mobileNav.classList.remove("open");
+        });
+      });
+
+      // Header scroll effect
+      const header = document.getElementById("header");
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 50);
+      });
+
+      // Intersection observer for fade-in
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(
+          ".project-card, .stat-card, .skill-group, .about-text, .contact-info, #contact-form",
+        )
+        .forEach((el) => observer.observe(el));
+      const cursor = document.querySelector(".cursor");
+      const dot = document.querySelector(".cursor-dot");
+
+      let mouseX = 0;
+      let mouseY = 0;
+
+      let posX = 0;
+      let posY = 0;
+
+      // mouse position track
+      window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        // dot instant move
+        dot.style.left = mouseX + "px";
+        dot.style.top = mouseY + "px";
+      });
+
+      // smooth follow (lag effect)
+      function animate() {
+        posX += (mouseX - posX) * 0.15; // 👈 speed control
+        posY += (mouseY - posY) * 0.15;
+
+        cursor.style.left = posX + "px";
+        cursor.style.top = posY + "px";
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+
+      window.onload = function () {
+        const nameEl = document.getElementById("name");
+        const roleEl = document.getElementById("role");
+
+        nameEl.innerHTML = "";
+        roleEl.innerHTML = "";
+
+        const nameText = "ManoJ Kumar.";
+        const roleText = "Software Developer";
+
+        let i = 0;
+        let j = 0;
+
+        function typeName() {
+          if (i < nameText.length) {
+            nameEl.innerHTML =
+              nameText.substring(0, i + 1) +
+              '<span class="cursor-text">|</span>';
+            i++;
+            setTimeout(typeName, 80);
+          } else {
+            typeRole();
+          }
+        }
+
+        function typeRole() {
+          if (j < roleText.length) {
+            roleEl.innerHTML =
+              roleText.substring(0, j + 1) +
+              '<span class="cursor-text">|</span>';
+            j++;
+            setTimeout(typeRole, 80);
+          }
+        }
+
+        typeName();
+      };
+    </script>
+  </body>
+</html>
