@@ -1418,9 +1418,73 @@ footer p {
   }
 
   /* Hide orbit on very small screens to save space */
+@media (max-width: 600px) {
+
+  /* hero image section visible rakho */
   .hero-visual {
-    display: none;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(0);
+    margin-top: 30px;
   }
+
+  .orbit-container {
+    width: 280px;
+    height: 280px;
+    position: relative;
+  }
+
+  /* center image */
+  .orbit-core {
+    width: 120px !important;
+    height: 120px !important;
+    border-radius: 50%;
+    overflow: hidden;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .orbit-core img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* rings */
+  .ring-1 {
+    width: 190px;
+    height: 190px;
+  }
+
+  .ring-2 {
+    width: 280px;
+    height: 280px;
+  }
+
+  /* rotating icons */
+  .orbit-icon.ri1 {
+    --r: 95px;
+  }
+
+  .orbit-icon.ri2 {
+    --r: 140px;
+  }
+
+  .orbit-icon {
+    width: 42px;
+    height: 42px;
+    margin-top: -21px;
+    margin-left: -21px;
+  }
+
+  .orbit-icon img {
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
   /* ===== GLASS NAVBAR (DESKTOP + MOBILE BOTH) ===== */
   #header {
     display: flex;
